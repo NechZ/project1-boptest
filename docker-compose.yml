@@ -13,7 +13,7 @@ services:
       - BOPTEST_DASHBOARD_SERVER
       - BOPTEST_DASHBOARD_API_KEY=${BOPTEST_TEST_PRIVILEGED_KEY}
     volumes:
-      - ./:/usr/src/boptest
+      - ./:/usr/src/boptest:Z
   web: # main boptest application
     build:
       dockerfile: service/web/Dockerfile
