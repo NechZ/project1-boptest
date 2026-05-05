@@ -66,6 +66,16 @@ prices_boptest = prices_boptest.drop(labels=['PriceGasPower',
                                              'PriceBiomassPower',
                                              'PriceSolarThermalPower'], axis=1)
 
+# Replace values x and y with a and b in PriceElectricPowerDynamic column if present
+col_dyn = 'PriceElectricPowerDynamic'
+if col_dyn in prices_boptest.columns:
+    # Replace exact matches of strings or numeric values x/y
+    prices_boptest[col_dyn] = prices_boptest[col_dyn].replace({
+        '0.2666': '0.2', '0.2383': '0.5',
+    })
+    # simpler numeric replacements if needed (commented out safe placeholder)
+    # prices_boptest.loc[prices_boptest[col_dyn]==x, col_dyn] = a
+
 # Read highly dynamic price scenario for preprocessing
 prices_belpex  = pd.read_excel(os.path.join(gen.resources_dir,'BelpexFilter.xlsx'),
                                parse_dates=True)
